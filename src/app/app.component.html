@@ -1,0 +1,27 @@
+<div class="app-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#" (click)="setActiveTab('list')">
+        <i class="bi bi-clipboard-check me-2"></i>
+        {{ title }}
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <app-task-list *ngIf="activeTab === 'list'" (addTaskClicked)="setActiveTab('add')"></app-task-list>
+    <app-add-task *ngIf="activeTab === 'add'" (taskAdded)="setActiveTab('list')"></app-add-task>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer bg-light text-center py-3 mt-auto">
+    <div class="container">
+      <span class="text-muted">
+        <i class="bi bi-code-slash me-1"></i>
+        نظام إدارة المهام - Task Management System
+      </span>
+    </div>
+  </footer>
+</div>
